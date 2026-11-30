@@ -14,7 +14,7 @@ It plays **both ends** of your PBX, finds the point where it starts to struggle 
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Docker-555)
 ![Node](https://img.shields.io/badge/node-%E2%89%A518-339933?logo=node.js&logoColor=white)
 
-[Türkçe](README.tr.md) · [Server setup guide](docs/server-setup.md) · [Changelog](CHANGELOG.md) · [The story behind it (Medium)](https://medium.com/@leventkaramanli/how-many-calls-can-your-pbx-really-handle-d1de3c77a933)
+[Website](https://peritotr.github.io/sip-tester/) · [Türkçe](README.tr.md) · [Server setup guide](docs/server-setup.md) · [Changelog](CHANGELOG.md) · [The story behind it (Medium)](https://medium.com/@leventkaramanli/how-many-calls-can-your-pbx-really-handle-d1de3c77a933)
 
 </div>
 
@@ -310,6 +310,24 @@ npm run dist       # build installers for the current OS into dist/
 - The vendor only receives calls; the tool does not yet place calls *from* the trunk side towards extensions (inbound DID load).
 - Media is G.711 only (PCMU/PCMA), silence payload with a timing marker; no audio files, no MOS estimate.
 - No DNS SRV/NAPTR: the host is resolved with a plain A lookup and every request goes to it.
+
+## FAQ
+
+**Is there a SIP load testing tool with a UI, instead of writing SIPp scenarios?**
+SIP Tester has calls, registrations and OPTIONS built in, runs as a desktop app or in a browser on your server, and turns each run into a report. If you need a call flow it doesn't cover, SIPp is still the better tool for that.
+
+**Does it work with Asterisk, FreeSWITCH, 3CX or Kamailio?**
+It works with anything that speaks SIP over UDP or TCP. The [Medium write-up](https://medium.com/@leventkaramanli/how-many-calls-can-your-pbx-really-handle-d1de3c77a933) shows a run against Asterisk 20.
+
+**How do I find the maximum calls per second of my PBX?**
+Run a step test with calls: it raises the CPS in steps until post-dial delay leaves its baseline, and the report gives that CPS and the likely cause. See [Testing your PBX](#testing-your-pbx-a-quick-recipe).
+
+**Can it test a registration storm after an outage?**
+Yes. The registration scenario takes account ranges such as `1000-1999` with a password template and sends them at the rate you set.
+
+## Related
+
+[SMPP Tester](https://github.com/peritotr/smpp-tester) does the same for SMS: an SMPP load tester and SMSC simulator that sits on both sides of your SMS platform.
 
 ## Security
 

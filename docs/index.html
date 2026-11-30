@@ -1,0 +1,92 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP Tester: open-source SIP load testing tool for PBX and SIP servers</title>
+<meta name="description" content="Free SIP load tester with a UI: call generator (INVITE) with RTP, registration storms and OPTIONS. Find the max CPS and concurrent calls of your PBX. macOS, Windows, Linux, Docker.">
+<meta name="keywords" content="SIP load testing, SIP tester, SIP call generator, PBX load test, Asterisk load test, FreeSWITCH load test, SIPp alternative, CPS, concurrent calls, RTP, registration storm">
+<link rel="canonical" href="https://peritotr.github.io/sip-tester/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SIP Tester: open-source SIP load testing tool for PBX and SIP servers">
+<meta property="og:description" content="Free SIP load tester with a UI: call generator (INVITE) with RTP, registration storms and OPTIONS. Find the max CPS and concurrent calls of your PBX. macOS, Windows, Linux, Docker.">
+<meta property="og:url" content="https://peritotr.github.io/sip-tester/">
+<meta property="og:image" content="https://peritotr.github.io/sip-tester/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SIP Tester","description":"Free SIP load tester with a UI: call generator (INVITE) with RTP, registration storms and OPTIONS. Find the max CPS and concurrent calls of your PBX. macOS, Windows, Linux, Docker.","url":"https://peritotr.github.io/sip-tester/","downloadUrl":"https://github.com/peritotr/sip-tester/releases/latest","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Levent Karamanlı"},"codeRepository":"https://github.com/peritotr/sip-tester","image":"https://peritotr.github.io/sip-tester/og.png"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is SIP Tester?","acceptedAnswer":{"@type":"Answer","text":"A free, MIT-licensed SIP load testing tool with a graphical interface. It generates calls, registrations and OPTIONS against a PBX or SIP server, measures post-dial delay, ASR and RTP quality, and writes a performance report."}},{"@type":"Question","name":"Which PBXes and SIP servers does it work with?","acceptedAnswer":{"@type":"Answer","text":"Anything that speaks SIP over UDP or TCP: Asterisk, FreeSWITCH, 3CX, Kamailio, OpenSIPS, SBCs and hosted PBXes. The write-up of a run against Asterisk 20 is linked from the README."}},{"@type":"Question","name":"How is it different from SIPp?","acceptedAnswer":{"@type":"Answer","text":"SIPp is driven by XML scenario files. SIP Tester has the common scenarios built in, runs in a desktop window or a browser, plays the trunk on the far side of the PBX and turns the run into a report, so you do not have to write scenarios or parse logs."}},{"@type":"Question","name":"How many calls per second can it generate?","acceptedAnswer":{"@type":"Answer","text":"More than 2,000 CPS and 6,000 concurrent calls of signalling from a 2-vCPU machine. RTP is sent on a configurable number of calls so media does not limit the signalling rate."}},{"@type":"Question","name":"Does it support TLS and SRTP?","acceptedAnswer":{"@type":"Answer","text":"Not yet. SIP runs over UDP or TCP and media is G.711 (PCMU or PCMA)."}}]}]</script>
+<style>
+:root{--bg:#fff;--fg:#1c2128;--mut:#57606a;--line:#d8dee4;--card:#f6f8fa;--acc:#0f8a5f}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--line:#30363d;--card:#161b22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;gap:12px;height:60px}
+header img{width:32px;height:32px}header b{font-size:18px}header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.hero{padding:56px 0 32px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--mut);max-width:760px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;padding:10px 18px;border-radius:6px;border:1px solid var(--line);font-weight:600;color:var(--fg)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:36px 0 0;font:14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut)}
+.flow span.n{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:6px}.flow span.n.mid{border-color:var(--acc)}
+h2{font-size:26px;margin:56px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:18px 20px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+figure{margin:0 0 28px}figure img{width:100%;height:auto;max-height:620px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin:8px 0 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--mut);font-size:14px}
+@media (max-width:600px){header nav a:not(:last-child){display:none}.flow .arr{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="icon.png" alt="" width="32" height="32"><b>SIP Tester</b>
+<nav><a href="#features">Features</a><a href="#get-started">Get started</a><a href="#faq">FAQ</a><a href="https://github.com/peritotr/sip-tester">GitHub</a></nav></div></header>
+<main class="w">
+<section class="hero">
+<h1>SIP load testing tool for PBXes and SIP servers</h1>
+<p class="lead">SIP Tester places real SIP calls against your PBX, SBC or SIP proxy, with digest authentication and G.711 RTP, and can act as the carrier trunk on the other side. A step test raises the call rate until the server starts to struggle, and the report tells you where that happened and why.</p>
+<div class="btns"><a class="btn p" href="https://github.com/peritotr/sip-tester/releases/latest">Download</a><a class="btn" href="https://github.com/peritotr/sip-tester">Source on GitHub</a><a class="btn" href="#get-started">Run with Docker</a></div>
+<div class="flow" aria-label="How it is connected"><span class="n">SIP Tester (extensions)</span><span class="arr">── INVITE ▶</span><span class="n mid">Your PBX</span><span class="arr">── INVITE ▶</span><span class="n">SIP Tester (trunk)</span><span class="arr">◀ RTP echo</span></div>
+</section>
+
+<h2 id="features">What it does</h2>
+<div class="grid">
+<div class="card"><h3>Calls, registrations, OPTIONS</h3><p>Complete call flows (INVITE, 100, 180, 200, ACK, BYE) with digest auth, registration storms with account ranges, and OPTIONS at a target rate.</p></div>
+<div class="card"><h3>2,000+ CPS</h3><p>More than 2,000 calls per second and 6,000 concurrent calls of signalling from a 2-vCPU machine, over UDP or TCP.</p></div>
+<div class="card"><h3>Light RTP</h3><p>20 ms G.711 on a sample of the calls: packet loss, jitter, silent calls, and echo round trip on an echo extension.</p></div>
+<div class="card"><h3>Built-in carrier trunk</h3><p>Add the tool to your PBX as a trunk. It answers, echoes RTP and can act like a slow or full carrier: CPS limit, channel limit, busy and failure rates, early hang-up.</p></div>
+<div class="card"><h3>End-to-end through the PBX</h3><p>Each call carries a number the trunk side reads back, so the tool measures routing delay through the PBX, calls that never reach the trunk, duplicates and failover between trunks.</p></div>
+<div class="card"><h3>Reports</h3><p>PDD, ASR, 503s, timeouts and retransmissions per step, the load where post-dial delay started to climb, pass/fail against your SLA, and PDF, CSV or JSON export.</p></div>
+</div>
+
+<h2>Screenshots</h2>
+<figure><a href="screenshots/load-test.png"><img src="screenshots/load-test.png" alt="SIP load test with call rate, post-dial delay and concurrent calls charts" loading="lazy"></a><figcaption>SIP load test with call rate, post-dial delay and concurrent calls charts</figcaption></figure>
+<figure><a href="screenshots/report.png"><img src="screenshots/report.png" alt="SIP performance report with PDD by step and RTP quality" loading="lazy"></a><figcaption>SIP performance report with PDD by step and RTP quality</figcaption></figure>
+
+<h2 id="get-started">Get started</h2>
+<p><b>Desktop app.</b> Download the build for macOS, Windows or Linux from the <a href="https://github.com/peritotr/sip-tester/releases/latest">latest release</a>.</p>
+<p><b>Server.</b> Run the web edition with Docker on a Linux server next to the system you are testing:</p>
+<pre>mkdir sip-tester &amp;&amp; cd sip-tester
+curl -fsSLO https://raw.githubusercontent.com/peritotr/sip-tester/main/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/peritotr/sip-tester/main/.env.example -o .env
+nano .env          # set UI_PASSWORD
+docker compose up -d</pre>
+<p>Sizing, firewall and a test plan are in the <a href="server-setup.html">server setup guide</a>. The full feature list is in the <a href="https://github.com/peritotr/sip-tester#readme">README</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is SIP Tester?</summary><p>A free, MIT-licensed SIP load testing tool with a graphical interface. It generates calls, registrations and OPTIONS against a PBX or SIP server, measures post-dial delay, ASR and RTP quality, and writes a performance report.</p></details>
+<details><summary>Which PBXes and SIP servers does it work with?</summary><p>Anything that speaks SIP over UDP or TCP: Asterisk, FreeSWITCH, 3CX, Kamailio, OpenSIPS, SBCs and hosted PBXes. The write-up of a run against Asterisk 20 is linked from the README.</p></details>
+<details><summary>How is it different from SIPp?</summary><p>SIPp is driven by XML scenario files. SIP Tester has the common scenarios built in, runs in a desktop window or a browser, plays the trunk on the far side of the PBX and turns the run into a report, so you do not have to write scenarios or parse logs.</p></details>
+<details><summary>How many calls per second can it generate?</summary><p>More than 2,000 CPS and 6,000 concurrent calls of signalling from a 2-vCPU machine. RTP is sent on a configurable number of calls so media does not limit the signalling rate.</p></details>
+<details><summary>Does it support TLS and SRTP?</summary><p>Not yet. SIP runs over UDP or TCP and media is G.711 (PCMU or PCMA).</p></details>
+
+<h2>Also from us</h2>
+<p><a href="https://peritotr.github.io/smpp-tester/"><b>SMPP Tester</b></a>: The same approach for SMS: an SMPP load tester and SMSC simulator.</p>
+</main>
+<footer><div class="w">SIP Tester is free and open source under the MIT licence. Made by <a href="https://github.com/peritotr">Levent Karamanlı</a> · <a href="https://github.com/peritotr/sip-tester">github.com/peritotr/sip-tester</a></div></footer>
+</body>
+</html>

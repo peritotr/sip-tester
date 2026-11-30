@@ -1,0 +1,10 @@
+title: SIP Tester
+description: "Free SIP load tester with a UI: call generator (INVITE) with RTP, registration storms and OPTIONS. Find the max CPS and concurrent calls of your PBX. macOS, Windows, Linux, Docker."
+url: https://peritotr.github.io
+baseurl: /sip-tester
+lang: en
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+exclude:
+  - og-source.html
